@@ -161,17 +161,17 @@ setInterval(actualiserCompteur, 1000);
     <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
 
         <div style="background: white; padding: 10px; border-radius: 15px; box-shadow: 0 3px 10px #ffc0cb;">
-            <img src="photo1.jpg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px;">
+            <img src="photo1.jpg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 15px; cursor: pointer; transition: transform 0.4s ease;" onclick="this.style.transform = this.style.transform === 'scale(1.5)' ? 'scale(1)' : 'scale(1.5)'">
             <p>Mon bonheur ❤️</p>
         </div>
 
         <div style="background: white; padding: 10px; border-radius: 15px; box-shadow: 0 3px 10px #ffc0cb;">
-            <img src="photo2.jpg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px;">
+           <img src="photo2.jpg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 15px; cursor: pointer; transition: transform 0.4s ease;" onclick="this.style.transform = this.style.transform === 'scale(1.5)' ? 'scale(1)' : 'scale(1.5)'">
             <p>Nos moments à deux 💕</p>
         </div>
 
         <div style="background: white; padding: 10px; border-radius: 15px; box-shadow: 0 3px 10px #ffc0cb;">
-            <img src="photo3.jpg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px;">
+            <img src="photo3.jpg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 15px; cursor: pointer; transition: transform 0.4s ease;" onclick="this.style.transform = this.style.transform === 'scale(1.5)' ? 'scale(1)' : 'scale(1.5)'">
             <p>Je t'aime mon cœur 💖</p>
         </div>
 
@@ -181,9 +181,13 @@ setInterval(actualiserCompteur, 1000);
 <button onclick="pluieAmour()" style="background:#ff4d88; color:white; padding:15px 25px; border:none; border-radius:20px; font-size:18px; cursor:pointer;">
     ❤️ Je t'aime ❤️
 </button>
+<p id="messageAmour" style="display:none; color:#ff4d88; font-size:24px; font-weight:bold; text-align:center;">
+    Tu es la plus belle chose qui me soit arrivée, mon cœur ❤️
+</p>
 
 <script>
 function pluieAmour() {
+    document.getElementById("messageAmour").style.display = "block";
     for (let i = 0; i < 30; i++) {
         let coeur = document.createElement("div");
 
@@ -232,6 +236,111 @@ function pluieAmour() {
         Tu es ma plus belle histoire d'amour, mon cœur. ❤️
     </div>
 
+</div>
+<style>
+    .galerie img {
+        cursor: pointer;
+        transition: transform 0.4s ease;
+    }
+
+    .galerie img:hover {
+        transform: scale(1.08);
+    }
+</style>
+<div id="photoGrand" onclick="this.style.display='none'" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; cursor:pointer;">
+    <img id="imageGrande" style="max-width:90%; max-height:90%; border-radius:15px;">
+</div>
+
+<script>
+document.querySelectorAll('img[src^="photo"]').forEach(photo => {
+    photo.onclick = function() {
+        document.getElementById("imageGrande").src = this.src;
+        document.getElementById("photoGrand").style.display = "flex";
+    };
+});
+</script>
+<div style="text-align:center; margin:30px;">
+    <a href="https://www.youtube.com/watch?v=o_1aF54DO60"
+       target="_blank"
+       style="display:inline-block; background:#ff4d88; color:white; padding:15px 25px; border:none; border-radius:25px; font-size:18px; text-decoration:none;">
+        🎵 Lancer notre musique ❤️
+    </a>
+</div>
+</div>
+<div style="text-align:center; background:#fff0f5; padding:25px; border-radius:20px; margin:30px;">
+    <h2 style="color:#ff4d88;">💕 À quel point tu me connais ? 💕</h2>
+    <p style="color:#555;">Mon cœur, voyons si tu connais bien ton amoureux !</p>
+
+    <button onclick="demarrerQuiz()" style="background:#ff4d88; color:white; padding:15px 25px; border:none; border-radius:20px; font-size:18px; cursor:pointer;">
+        💖 Commencer le jeu
+    </button>
+
+    <div id="quiz" style="display:none; margin-top:20px;"></div>
+    <script>
+const questions = [
+    {
+        question: "Quelle est ma couleur préférée ?",
+        reponses: ["Rouge", "Vert", "Noir"],
+        bonne: 1
+    },
+    {
+        question: "Quel est mon surnom pour toi ?",
+        reponses: ["Mon cœur", "Bébé", "Ma princesse"],
+        bonne: 0
+    },
+    {
+        question: "Qu'est-ce que j'aime le plus chez toi ?",
+        reponses: ["Ton sourire", "Tes yeux", "Tout chez toi ❤️"],
+        bonne: 2
+    }
+];
+</script>
+<script>
+let questionActuelle = 0;
+let score = 0;
+
+function demarrerQuiz() {
+    questionActuelle = 0;
+    score = 0;
+
+    document.getElementById("quiz").style.display = "block";
+    afficherQuestion();
+}
+
+function afficherQuestion() {
+    const quiz = document.getElementById("quiz");
+
+    if (questionActuelle >= questions.length) {
+        quiz.innerHTML = `
+            <h2>💕 Ton score : ${score}/${questions.length}</h2>
+            <p>Je t'aime mon cœur ❤️</p>
+            <button onclick="demarrerQuiz()">Rejouer 💖</button>
+        `;
+        return;
+    }
+
+    const q = questions[questionActuelle];
+
+    quiz.innerHTML = `
+        <h3>${q.question}</h3>
+        ${q.reponses.map((reponse, index) => `
+            <button onclick="verifierReponse(${index})"
+            style="display:block; margin:10px auto; padding:10px 20px; background:#ff4d88; color:white; border:none; border-radius:15px;">
+                ${reponse}
+            </button>
+        `).join("")}
+    `;
+}
+
+function verifierReponse(index) {
+    if (index === questions[questionActuelle].bonne) {
+        score++;
+    }
+
+    questionActuelle++;
+    afficherQuestion();
+}
+</script>
 </div>
 </body>
 </html>
