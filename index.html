@@ -37,6 +37,21 @@
 
 
 <body>
+
+<div id="accueil"></div>
+
+<nav style="background: #ff4d88; padding: 15px; border-radius: 20px; text-align: center; display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;">
+
+    <a href="#accueil" style="color: white; text-decoration: none; font-weight: bold;">🏠 Accueil</a>
+
+    <a href="#compteur" style="color: white; text-decoration: none; font-weight: bold;">⏱️ Notre compteur</a>
+
+    <a href="#souvenirs" style="color: white; text-decoration: none; font-weight: bold;">📸 Nos souvenirs</a>
+
+    <a href="#lettre" style="color: white; text-decoration: none; font-weight: bold;">💌 Lettre secrète</a>
+
+</nav>
+
     <h1>Mon carnet de messages ❤️</h1>
 
     <p>Écris un petit message :</p>
@@ -139,7 +154,7 @@ actualiserCompteur();
 setInterval(actualiserCompteur, 1000);
 </script>
 
-<div style="text-align: center; margin: 30px auto; color: #d63384;">
+<div id="souvenirs" style="text-align: center; margin: 30px auto; color: #d63384;">
     <h2>📸 Nos plus beaux souvenirs 📸</h2>
     <p>Chaque moment avec toi est un souvenir précieux ❤️</p>
 
@@ -161,6 +176,62 @@ setInterval(actualiserCompteur, 1000);
         </div>
 
     </div>
+</div>
+
+<button onclick="pluieAmour()" style="background:#ff4d88; color:white; padding:15px 25px; border:none; border-radius:20px; font-size:18px; cursor:pointer;">
+    ❤️ Je t'aime ❤️
+</button>
+
+<script>
+function pluieAmour() {
+    for (let i = 0; i < 30; i++) {
+        let coeur = document.createElement("div");
+
+        coeur.innerHTML = "❤️";
+        coeur.style.position = "fixed";
+        coeur.style.left = Math.random() * 100 + "vw";
+        coeur.style.top = "-50px";
+        coeur.style.fontSize = Math.random() * 30 + 20 + "px";
+        coeur.style.zIndex = "9999";
+        coeur.style.pointerEvents = "none";
+
+        document.body.appendChild(coeur);
+
+        coeur.animate([
+            { transform: "translateY(0)", opacity: 1 },
+            { transform: "translateY(100vh)", opacity: 0 }
+        ], {
+            duration: Math.random() * 2000 + 2000
+        });
+
+        setTimeout(() => coeur.remove(), 4000);
+    }
+}
+</script>
+
+<div style="background: linear-gradient(135deg, #ffb6d5, #ff5c9d, #c77dff); padding: 45px 20px; border-radius: 25px; text-align: center; color: white; margin: 20px auto;">
+
+    <h1 style="font-size: 35px;">
+        Bienvenue dans notre histoire ❤️
+    </h1>
+
+    <p style="font-size: 20px;">
+        Une histoire qui a commencé le 17 mai 2025...
+    </p>
+
+    <p style="font-size: 18px;">
+        Et qui j'espère durera toute la vie 💕
+    </p>
+
+    <button onclick="document.getElementById('messageAccueil').style.display='block'"
+    style="background: white; color: #ff4d88; padding: 15px 25px; border: none; border-radius: 30px; font-size: 18px; cursor: pointer; margin-top: 15px;">
+        Découvrir notre histoire 💌
+    </button>
+
+    <div id="messageAccueil" style="display:none; margin-top: 25px; font-size: 22px;">
+        Tu es ma plus belle histoire d'amour, mon cœur. ❤️
+    </div>
+
 </div>
 </body>
 </html>
