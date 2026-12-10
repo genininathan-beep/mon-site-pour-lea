@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon site pour Léa</title>
+
+    <style>
+        body {
+            background-color: #ffe6f0;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-top: 100px;
+        }
+
+        p {
+            color: #444444;
+            font-size: 20px;
+        }
+
+        button {
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+
+
+
+
+<body>
+    <h1>Mon carnet de messages ❤️</h1>
+
+    <p>Écris un petit message :</p>
+
+    <input type="text" id="monMessage" placeholder="Ton message ici">
+
+    <button onclick="ajouterMessage()">
+        Ajouter
+    </button>
+
+    <h2>Mes messages :</h2>
+
+    <ul id="listeMessages"></ul>
+
+    <script>
+        function ajouterMessage() {
+            let message = document.getElementById("monMessage").value;
+
+            if (message !== "") {
+                let nouveauMessage = document.createElement("li");
+
+                nouveauMessage.textContent = message;
+
+                document.getElementById("listeMessages").appendChild(nouveauMessage);
+
+                document.getElementById("monMessage").value = "";
+            }
+        }
+    </script>
+</body>
+</html>
