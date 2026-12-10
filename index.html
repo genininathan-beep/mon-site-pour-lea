@@ -66,5 +66,101 @@
             }
         }
     </script>
+
+<style>
+.coeur {
+    position: fixed;
+    bottom: -50px;
+    color: #ff4d88;
+    font-size: 25px;
+    animation: monter 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes monter {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+
+<div class="coeur" style="left: 10%; animation-delay: 0s;">❤️</div>
+<div class="coeur" style="left: 30%; animation-delay: 2s;">💕</div>
+<div class="coeur" style="left: 50%; animation-delay: 1s;">💖</div>
+<div class="coeur" style="left: 70%; animation-delay: 3s;">❤️</div>
+<div class="coeur" style="left: 90%; animation-delay: 1.5s;">💗</div>
+
+<button onclick="document.getElementById('lettre').style.display='block'">
+  💌 Ouvre ta lettre secrète
+</button>
+
+<div id="lettre" style="display:none;">
+  <h2>Mon cœur ❤️</h2>
+  <p>
+    Si tu lis ce message, c'est que tu as trouvé ma petite surprise.
+    Je voulais simplement te rappeler que tu comptes énormément pour moi.
+    Chaque moment avec toi est précieux.
+    Je t'aime plus que tout ❤️
+  </p>
+</div>
+
+<div style="margin: 30px auto; padding: 20px; text-align: center; background: #ffe4ef; border-radius: 20px; color: #d63384;">
+    <h2>❤️ Nous deux depuis le 17 mai 2025 ❤️</h2>
+    <p>Ça fait déjà :</p>
+    <h3 id="compteur">Calcul en cours...</h3>
+</div>
+
+<script>
+const dateDebut = new Date("2025-05-17T00:00:00");
+
+function actualiserCompteur() {
+    const maintenant = new Date();
+    const difference = maintenant - dateDebut;
+
+    const jours = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const heures = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const secondes = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("compteur").innerHTML =
+        jours + " jours ❤️ " +
+        heures + " heures ❤️ " +
+        minutes + " minutes ❤️ " +
+        secondes + " secondes";
+}
+
+actualiserCompteur();
+setInterval(actualiserCompteur, 1000);
+</script>
+
+<div style="text-align: center; margin: 30px auto; color: #d63384;">
+    <h2>📸 Nos plus beaux souvenirs 📸</h2>
+    <p>Chaque moment avec toi est un souvenir précieux ❤️</p>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+
+        <div style="background: white; padding: 10px; border-radius: 15px; box-shadow: 0 3px 10px #ffc0cb;">
+            <img src="photo1.jpg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px;">
+            <p>Mon bonheur ❤️</p>
+        </div>
+
+        <div style="background: white; padding: 10px; border-radius: 15px; box-shadow: 0 3px 10px #ffc0cb;">
+            <img src="photo2.jpg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px;">
+            <p>Nos moments à deux 💕</p>
+        </div>
+
+        <div style="background: white; padding: 10px; border-radius: 15px; box-shadow: 0 3px 10px #ffc0cb;">
+            <img src="photo3.jpg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px;">
+            <p>Je t'aime mon cœur 💖</p>
+        </div>
+
+    </div>
+</div>
 </body>
 </html>
