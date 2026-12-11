@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes lettres d'amour ❤️</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe4ec, #fff0f5);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: #d63384;
+            padding: 30px;
+        }
+
+        nav {
+            background: #ff4d88;
+            padding: 15px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .lettre {
+            background: white;
+            padding: 20px;
+            margin: 25px auto;
+            border-radius: 20px;
+            max-width: 450px;
+            box-shadow: 0 4px 10px #f3b6cc;
+        }
+
+        button {
+            background: #ff4d88;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .message {
+            display: none;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Accueil</a>
+        <a href="souvenirs.html">📸 Nos souvenirs</a>
+        <a href="lettres.html">💌 Mes lettres</a>
+    </nav>
+
+    <h1>Mes lettres d'amour 💌</h1>
+
+    <p>Pour toi, mon cœur, à chaque moment de ta vie ❤️</p>
+
+    <div class="lettre">
+        <h2>Quand tu es triste 🥺</h2>
+
+        <button onclick="ouvrirLettre('triste')">
+            Ouvre ma lettre ❤️
+        </button>
+
+        <div id="triste" class="message">
+            Mon cœur, même dans les moments difficiles,
+            je veux que tu saches que je suis là.
+            Tu n'as jamais à affronter les choses seule.
+            Je t'aime plus que tu ne peux l'imaginer. ❤️
+        </div>
+    </div>
+
+    <div class="lettre">
+        <h2>Quand je te manque 🥰</h2>
+
+        <button onclick="ouvrirLettre('manque')">
+            Ouvre ma lettre 💕
+        </button>
+
+        <div id="manque" class="message">
+            Si je pouvais, je serais près de toi à chaque seconde.
+            J'aimerais te prendre dans mes bras,
+            te faire un bisou et te dire que tu es mon bonheur.
+            Tu es mon cœur, Léa. 💗
+        </div>
+    </div>
+
+    <div class="lettre">
+        <h2>Quand tu doutes ❤️</h2>
+
+        <button onclick="ouvrirLettre('doute')">
+            Ouvre ma lettre 💌
+        </button>
+
+        <div id="doute" class="message">
+            Ne doute jamais de la place que tu as dans mon cœur.
+            Je te choisis aujourd'hui, demain et tous les jours.
+            Notre histoire est précieuse pour moi.
+            Je t'aime mon cœur. ❤️
+        </div>
+    </div>
+
+    <script>
+        function ouvrirLettre(id) {
+            let lettre = document.getElementById(id);
+
+            if (lettre.style.display === "block") {
+                lettre.style.display = "none";
+            } else {
+                lettre.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>
